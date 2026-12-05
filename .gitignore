@@ -1,0 +1,23 @@
+# Qt / qmake / Creator
+*.pro.user*
+*.user
+*.autosave
+build-*/
+Release/
+Debug/
+*.o
+*.obj
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+Makefile*
+.qmake.stash
+object_script.*
+*.exe
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
