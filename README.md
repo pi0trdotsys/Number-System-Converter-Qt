@@ -23,4 +23,4 @@
 Stable / low activity
 
 ## License
-MIT — see [LICENSE](LICENSE)
+MIT - see [LICENSE](LICENSE)
