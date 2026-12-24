@@ -17,6 +17,14 @@
 
 Wpisujesz liczbę, klikasz przycisk i od razu widzisz wynik. Każde obliczenie trafia też do pliku tekstowego, więc możesz do niego wrócić przy zadaniu domowym lub notatkach. Aplikacja jest napisana w C++ z Qt i na tyle krótka, że da się ją przeczytać jako pierwszy projekt w Qt.
 
+## Zrzuty ekranu
+
+| Zamiana liczby | Dwie liczby |
+|:---:|:---:|
+| <img src="docs/screenshots/pl/window.png" width="400" alt="Okno z liczbą 42 zamienioną na system dwójkowy: 101010"> | <img src="docs/screenshots/pl/lcm.png" width="400" alt="Okno z liczbami 12 i 18 oraz ich najmniejszą wspólną wielokrotnością: 36"> |
+
+Obrazy pokazują okno na Linuksie.
+
 ## Funkcje
 
 - **Z dziesiętnego na dwójkowy, ósemkowy i szesnastkowy:** wpisz liczbę i kliknij **BIN**, **OCT** lub **HEX**.

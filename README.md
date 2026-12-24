@@ -17,6 +17,14 @@
 
 You type a number, click a button and see the result at once. Every calculation is also added to a text file, so you can check your homework or notes later. The app is written in C++ with Qt and is short enough to read as a first Qt project.
 
+## Screenshots
+
+| Convert a number | Compare two numbers |
+|:---:|:---:|
+| <img src="docs/screenshots/en/window.png" width="400" alt="Window with the number 42 converted to binary: 101010"> | <img src="docs/screenshots/en/lcm.png" width="400" alt="Window with the numbers 12 and 18 and their least common multiple: 36"> |
+
+The pictures show the window on Linux.
+
 ## Features
 
 - **Decimal to binary, octal and hexadecimal:** type a number and click **BIN**, **OCT** or **HEX**.
