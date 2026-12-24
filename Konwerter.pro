@@ -10,10 +10,12 @@ CONFIG += c++11
 
 SOURCES += \
     main.cpp \
-    konwerter.cpp
+    konwerter.cpp \
+    studio.cpp
 
 HEADERS += \
-    konwerter.h
+    konwerter.h \
+    studio.h
 
 FORMS += \
     konwerter.ui

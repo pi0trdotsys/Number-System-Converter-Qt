@@ -1,4 +1,5 @@
 #include "konwerter.h"
+#include "studio.h"
 #include "ui_konwerter.h"
 
 //zastosowane bibilioteki QT/C++
@@ -18,6 +19,7 @@ Konwerter::Konwerter(QWidget *parent)
     ui->lineEdit_3->setValidator(new QIntValidator(0, 1000000000, this));
 
     this->setWindowTitle("Konwerter Systemów Liczbowych");
+    ui->MainLayout->addWidget(new LogoStudia(this));
 }
 
 Konwerter::~Konwerter()
