@@ -20,6 +20,10 @@ HEADERS += \
 FORMS += \
     konwerter.ui
 
+# Napisy w kodzie są po polsku. lrelease (z Qt Linguist) dołącza angielskie do programu.
+TRANSLATIONS += tlumaczenia/konwerter_en.ts
+CONFIG += lrelease embed_translations
+
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
