@@ -17,7 +17,7 @@
    <cursorShape>ArrowCursor</cursorShape>
   </property>
   <property name="windowTitle">
-   <string>Konwerter</string>
+   <string notr="true">Konwerter</string>
   </property>
   <property name="layoutDirection">
    <enum>Qt::RightToLeft</enum>
@@ -691,7 +691,7 @@ font-style: italic;
 </string>
           </property>
           <property name="text">
-           <string>HEX</string>
+           <string notr="true">HEX</string>
           </property>
          </widget>
         </item>
@@ -1261,7 +1261,7 @@ font-style: italic;
 </string>
           </property>
           <property name="text">
-           <string>OCT</string>
+           <string notr="true">OCT</string>
           </property>
          </widget>
         </item>
@@ -1831,7 +1831,7 @@ font-style: italic;
 </string>
           </property>
           <property name="text">
-           <string>BIN</string>
+           <string notr="true">BIN</string>
           </property>
          </widget>
         </item>

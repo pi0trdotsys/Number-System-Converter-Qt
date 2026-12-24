@@ -25,8 +25,28 @@ jobs:
       - name: Install Qt
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends qtbase5-dev qt5-qmake build-essential
+          sudo apt-get install -y --no-install-recommends qtbase5-dev qt5-qmake qttools5-dev-tools build-essential fonts-liberation
       - name: Build
         run: |
           qmake Konwerter.pro
           make -j"$(nproc)"
+      - name: Check the English texts
+        run: |
+          /usr/lib/qt5/bin/lupdate -locations none Konwerter.pro
+          python3 testy/sprawdz_tlumaczenie.py
+      - name: Test the window in both languages
+        env:
+          QT_QPA_PLATFORM: offscreen
+          LANG: C.UTF-8
+          ZRZUTY: ${{ github.workspace }}/zrzuty
+        run: |
+          mkdir build-testy && cd build-testy
+          qmake ../testy/testy.pro
+          make -j"$(nproc)"
+          ./testy
+      - name: Keep pictures of the window
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: window
+          path: zrzuty
+          retention-days: 14

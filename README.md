@@ -23,6 +23,7 @@ You type a number, click a button and see the result at once. Every calculation 
 - **Greatest common divisor:** calculated for two numbers with the Euclidean algorithm.
 - **Least common multiple:** calculated from the greatest common divisor.
 - **History in a file:** each calculation is added to `raport.txt` in the folder the app was started from. One button clears the file.
+- **Polish and English:** the app follows your system language, and a list in the corner of the window changes it at once. New entries in `raport.txt` use the chosen language too.
 - **Input check:** the fields accept only whole numbers up to 1,000,000,000. For an empty field or a zero you see a hint instead of a result.
 
 ## Getting started
@@ -38,7 +39,7 @@ You type a number, click a button and see the result at once. Every calculation 
 These commands are for Ubuntu and use the same packages as the automatic build:
 
 ```bash
-sudo apt-get install -y qtbase5-dev qt5-qmake build-essential
+sudo apt-get install -y qtbase5-dev qt5-qmake qttools5-dev-tools build-essential
 git clone https://github.com/pi0trdotsys/Number-System-Converter-Qt.git
 cd Number-System-Converter-Qt
 qmake Konwerter.pro
@@ -48,14 +49,14 @@ make
 
 ## Usage
 
-Type a number in the top field, or two numbers in the lower fields, and click a button. The result appears at the bottom of the window. The labels in the app are in Polish.
+Type a number in the top field, or two numbers in the lower fields, and click a button. The result appears at the bottom of the window.
 
 | Button | What it does |
 |---|---|
 | **BIN**, **OCT**, **HEX** | convert the number from the top field |
-| **Oblicz największy wspólny dzielnik** | greatest common divisor of the numbers in the two lower fields |
-| **Oblicz najmniejszą wspólną wielokrotność** | least common multiple of the numbers in the two lower fields |
-| **Wyczyść dane zapisane do pliku** | clears `raport.txt` |
+| **Find the greatest common divisor** | greatest common divisor of the numbers in the two lower fields |
+| **Find the least common multiple** | least common multiple of the numbers in the two lower fields |
+| **Clear the data saved to the file** | clears `raport.txt` |
 
 ## Tech stack
 
@@ -65,14 +66,22 @@ Type a number in the top field, or two numbers in the lower fields, and click a 
 
 ## Development
 
-The logic is in `konwerter.cpp` and the window layout in `konwerter.ui`, which you can edit in Qt Designer. GitHub Actions builds the project with Qt 5 on every pull request. There are no other tests.
+The logic is in `konwerter.cpp` and the window layout in `konwerter.ui`, which you can edit in Qt Designer. The texts in the code are in Polish and the English ones are in `tlumaczenia/konwerter_en.ts`. After you change a text, run `lupdate Konwerter.pro` and fill in that file, for example in Qt Linguist.
+
+GitHub Actions builds the project with Qt 5 on every pull request, checks that no English text is missing and tests the window in both languages. You can run the same tests like this:
+
+```bash
+mkdir build-testy && cd build-testy
+qmake ../testy/testy.pro
+make
+./testy
+```
 
 ## Project status
 
 Stable, with low activity. Known limitations:
 
 - It converts only from decimal, not to it.
-- The interface is in Polish only.
 - On Windows the least common multiple is wrong when the product of the two numbers is larger than 2,147,483,647, because the calculation uses a 32-bit type there.
 
 ## License

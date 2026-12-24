@@ -1,6 +1,11 @@
 #ifndef KONWERTER_H
 #define KONWERTER_H
 #include <QMainWindow>
+#include <QStringList>
+#include <QTranslator>
+#include <functional>
+
+class QComboBox;
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class Konwerter; }
@@ -13,6 +18,8 @@ class Konwerter : public QMainWindow
 public:
     Konwerter(QWidget *parent = nullptr);
     ~Konwerter();
+
+    static QString jezyk(const QString &wybor, const QStringList &jezykiSystemu);
 
 private slots:
 
@@ -29,6 +36,12 @@ private slots:
     void on_pushButton_clicked();
 
 private:
+    void zmienJezyk();
+    void pokazWynik(const std::function<QString()> &napis);
+
     Ui::Konwerter *ui;
+    QComboBox *wyborJezyka;
+    QTranslator tlumacz;
+    std::function<QString()> wynik;
 };
 #endif // KONWERTER_H
